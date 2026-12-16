@@ -1,0 +1,13 @@
+# Local operating-system, editor, and debugging files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+
+# Local exports and staging directories must not be published
+*_steamè§è§èµæº*/
+*_æ­£å¨ä¸è½½*/
