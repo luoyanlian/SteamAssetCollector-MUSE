@@ -1,25 +1,25 @@
-# SteamAssetCollector
+# SteamAssetCollector-MUSE
 
 [English](README.en.md)
 
-SteamAssetCollector 是一个面向 Windows 的便携式命令行工具，用于查找 Steam 本地缓存的视觉资源，并尝试从 Steam 获取公开的游戏图片、点数商店素材和商店宣传视频。程序界面为中文；脚本内部显示的版本号为 v11.0。
+SteamAssetCollector-MUSE 的单文件 CMD 就是可审查的源码。本次对 v11.0 的静态审查未发现恶意代码、遥测或个人资料上传逻辑。资源来自本地 Steam 缓存，或通过 HTTPS 从 Steam 官方服务和 CDN 获取。脚本无需登录 Steam，不索取、读取或发送 Steam 账号凭据，也不读取 Steam 登录 Cookie。只有选择联网操作后，脚本才向 Steam 发起请求，查询可包含 AppID 和语言等参数。程序使用当前 Windows 用户的权限，通常无需管理员权限。导出和命令行下载写入 Windows「下载」及其下的暂存目录，已有的导出文件仅在选择覆盖后才会被替换。浏览器接手的直链由你的浏览器处理。本项目独立于 Valve 和 Steam，游戏素材版权仍归各自权利人所有。
 
-项目不包含游戏素材，也与 Valve 或 Steam 没有关联。资源的可见性、格式和使用权限取决于其权利人及 Steam 服务。
+这个工具用于集中查找和整理 Steam 商店与游戏库的宣传素材，适合给个人游戏库归档封面、查看各语言的视觉资源，或保存公开的点数商店素材和宣传视频。它是双击即用的便携式 Windows 工具，使用中文界面，可以在同一个窗口连续处理多个游戏。
 
-## 运行环境与启动
+## 快速入手
 
-- Windows，使用系统自带的 Windows PowerShell 5.1 和 .NET Framework；通常不需要管理员权限，也不需要安装 Python、FFmpeg 或其他第三方运行库。
-- 下载本仓库中的 [SteamAssetCollector.cmd](SteamAssetCollector.cmd) 并双击运行。保持文件完整，勿把 CMD 外壳与内嵌脚本拆开。
-- 在 Windows 10 或更新版本上 Windows PowerShell 5.1 通常已预装；其他 Windows 环境需要自行确认其可用性。本项目尚未在所有 Windows 版本和系统配置下验证。
-- 离线查找本地资源需要可访问的 Steam 客户端及相应缓存；联网查询不要求本地安装目标游戏。防火墙、代理、Steam 服务和地区限制可能影响结果。
+1. 在仓库的 [Releases](../../releases) 下载最新版 `SteamAssetCollector-MUSE-版本号.zip`。如果尚无 Release，在仓库首页点击 **Code → Download ZIP**。下载后先解压，保留 `LICENSE` 和 `.cmd`。
+2. 在 Windows 10 或 11 上双击 `SteamAssetCollector-MUSE.cmd`。脚本使用 Windows PowerShell 5.1 和 .NET Framework，一般随系统提供。只有查找或导出本地缓存时才需要本机装有 Steam。
+3. 把游戏的 Steam 商店链接粘贴到窗口，或输入数字 AppID，比如 `1091500`，然后按回车。
+4. 第一次可以输入 `3` **联网获取图片**，再按回车选默认的简体中文和公开资源。已有本地缓存时可输入 `2` 离线导出。`4` 查找宣传视频，`5` 获取点数商店资源，`1` 打开 Steam 原始图片目录。
+5. 图片和点数商店资源完成后，脚本会显示并尝试打开导出目录。也可以在资源管理器打开 Windows「下载」，找名称以 `_steam视觉资源` 结尾的文件夹。命令行下载的视频进入该目录下的语言子目录，浏览器接手的视频在浏览器的下载列表里查看。
+6. 获取时可按 `Y` 或 `N` 提前结束，支持的阶段无需回车。出现下一步菜单后，输入 `1` 继续处理当前游戏，`2` 查询另一个游戏，或 `3` 关闭脚本。
 
-## 使用方法
+## 查询与主要功能
 
-1. 输入数字 AppID、Steam 商店或社区应用链接，或受支持的 `steam://` 应用链接。**不支持通过游戏名称搜索。**
-2. 程序尝试从本地 Steam 信息中识别名称和图片，并显示 AppID 与找到的信息。
-3. 选择打开 Steam 原始资源目录、导出本地图片、联网获取图片、获取宣传视频或获取点数商店资源。选择联网操作即开始联网，并可能同时补全缺失的名称；本地查找和本地导出无需联网。
-4. 图片按提示使用默认的简体中文及公开资源，或输入以空格分隔的语言编号。宣传视频也默认选择已识别的简体中文版本，亦可手动选择编号；未识别出简体中文时需要手动选择。点数商店资源按查询到的商品处理。
-5. 任务完成后可继续操作当前游戏、输入另一链接或 AppID，或者关闭脚本。
+- 支持数字 AppID、Steam 商店、点数商店、社区应用链接以及受支持的 `steam://` 链接。名称来自缓存、可识别的链接或 Steam 商店信息，不能按名称搜索应用。
+- 本地查找、打开缓存目录和导出已缓存图片均可离线进行。选择联网操作后，脚本也会尝试补全缺失的游戏名称。
+- 图片可用默认的简体中文及公开资源，或输入以空格分隔的语言编号。宣传视频默认选已识别的简体中文版本，亦可手动选择编号。未识别出简体中文视频时需要手动选择。点数商店资源按查到的商品处理。
 
 Steam 安装目录会通过运行中的进程、注册表和其他本地位置尝试定位；不同版本的缓存结构和本地数据可能导致部分名称或图片无法识别。无法定位 Steam 时仍可尝试联网功能。
 
@@ -49,6 +49,6 @@ Steam 也可能仅提供 HLS 或 DASH 分段，而没有可交给浏览器的完
 
 ## 第三方与许可
 
-感谢 [Valve Steam / Steamworks](https://partner.steamgames.com/doc/store/assets/libraryassets) 提供相关服务和资源文档，以及 [Microsoft Windows PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_windows_powershell_5.1?view=powershell-5.1) 和 .NET 提供运行环境。Steam、游戏名称和素材的权利归各自权利人所有。本仓库不附带 FFmpeg 或游戏素材。
+感谢 Valve 的 Steam 服务与 Steamworks 文档，以及 Microsoft 提供的 Windows PowerShell 和 .NET Framework。运行脚本无需安装 FFmpeg、Python 或其他第三方运行库。 [Steamworks 视觉资源文档](https://partner.steamgames.com/doc/store/assets/libraryassets) · [Windows PowerShell 5.1](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_windows_powershell_5.1?view=powershell-5.1)
 
-项目自身许可证尚未确定，本仓库目前没有授予开源许可证。第三方代码来源与授权仍需在公开前完成核查；对项目或获取的素材的使用，应分别遵守适用的权利和服务条款。
+Copyright © 2026 luoyanlian。项目代码采用 **GPL-3.0-only**（仅 GNU GPL 第 3 版）。许可证适用于项目代码。游戏名称、Steam 商标和获取的素材仍归其各自权利人所有。 [许可证全文](LICENSE)

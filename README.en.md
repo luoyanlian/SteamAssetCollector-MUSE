@@ -1,25 +1,25 @@
-# SteamAssetCollector
+# SteamAssetCollector-MUSE
 
 [简体中文](README.md)
 
-SteamAssetCollector is a portable Windows command-line tool that locates cached Steam visual assets and attempts to retrieve publicly accessible game artwork, Points Shop assets, and store trailers from Steam. Its interactive interface is in Chinese. The script identifies itself as version 11.0.
+The SteamAssetCollector-MUSE CMD file contains the complete source code for inspection. The static review of v11.0 found no malicious code, telemetry, or logic that uploads personal information. The tool reads artwork from the local Steam cache or retrieves it over HTTPS from official Steam services and CDNs. It requires no Steam sign-in and does not ask for, read, or send Steam account credentials or read Steam sign-in cookies. The script contacts Steam only after you choose an online action. Queries can include the AppID and language. It runs with your current Windows permissions and normally needs no administrator access. Exports and command-line downloads write to Downloads and its staging folders. The script replaces an existing export only if you choose to overwrite it. Direct links handed off to the browser are handled by that browser. This project is independent of Valve and Steam. All downloaded game media remain the property of their respective rights holders.
 
-The project does not include game media and is not affiliated with Valve or Steam. Availability, formats, and rights to the retrieved material depend on the rights holders and Steam services.
+The tool brings Steam storefront and library artwork into one place. Use it to archive covers for a personal collection, find localized artwork, or save publicly available Points Shop assets and trailers. It is a portable Windows tool with a Chinese interface and can handle several games in the same session.
 
-## Requirements and startup
+## Quick Start
 
-- Windows with Windows PowerShell 5.1 and .NET Framework. Administrator privileges are normally unnecessary; Python, FFmpeg, and third-party runtime packages are not required.
-- Download [SteamAssetCollector.cmd](SteamAssetCollector.cmd) from this repository and double-click it. Keep the complete CMD file intact: it contains the embedded PowerShell program.
-- Windows PowerShell 5.1 is normally included in Windows 10 and newer. Availability on other installations must be checked separately; the project has not been validated on every Windows version or configuration.
-- Offline lookup needs an accessible Steam installation and relevant cached data. Online operations do not require the target game to be installed. Network policy, proxies, region restrictions, or Steam service changes may affect results.
+1. Download the latest `SteamAssetCollector-MUSE-<version>.zip` from [Releases](../../releases). If there is no release yet, select **Code → Download ZIP** on the repository home page. Extract the ZIP and keep `LICENSE` with the CMD file.
+2. On Windows 10 or 11, double-click `SteamAssetCollector-MUSE.cmd`. It uses Windows PowerShell 5.1 and .NET Framework, which are normally included with Windows. A local Steam installation is only needed to find or export its cache.
+3. Paste a game's Steam store link or enter a numeric AppID such as `1091500`, then press Enter.
+4. For your first download, enter `3` (**Retrieve online images**), then press Enter to accept Simplified Chinese and shared artwork. Enter `2` to export an available local cache offline. Use `4` for trailers, `5` for Points Shop assets, or `1` to open the original Steam image folder.
+5. After an artwork or Points Shop export, the script displays the output path and tries to open it. You can also look for a folder ending in `_steam视觉资源` in Windows Downloads. Command-line trailers go into a language folder there. For videos handed off to the browser, check the browser's Downloads list.
+6. During supported download phases, press `Y` or `N` without Enter to stop early. At the next menu, enter `1` to use the same game, `2` to look up another game, or `3` to close the script.
 
-## Basic workflow
+## Lookup and features
 
-1. Enter a numeric AppID, a Steam store or community application URL, or a supported `steam://` application URL. **Searching by game name is not supported.**
-2. The tool attempts to identify locally available names and images and displays the AppID and available information.
-3. Choose to open the original Steam cache location, export local images, retrieve online images, retrieve trailers, or retrieve Points Shop assets. Choosing an online action starts network access and may also look up missing names; local lookup and export work offline.
-4. For images, accept the default Simplified Chinese and shared assets or enter space-separated language numbers. Trailers default to recognized Simplified Chinese versions, or can be selected by number; select manually when no Simplified Chinese version is identified. Points Shop processing uses the returned item listing.
-5. After the task, continue with the same app, enter another AppID or URL, or close the script.
+- Accepted inputs include numeric AppIDs, Steam store and Points Shop URLs, Steam community application URLs, and supported `steam://` application URLs. The tool looks up names in cached metadata, recognized URLs, or Steam store data. It cannot search for apps by name.
+- Looking up, opening, and exporting the local cache works offline. Choosing an online action can also look up missing game names.
+- For images, accept Simplified Chinese and shared assets or enter space-separated language numbers. Trailers default to recognized Simplified Chinese versions and can also be picked by number. Select manually when no Simplified Chinese video was found. Points Shop processing uses the returned item listing.
 
 Steam discovery examines the running process, registry, and other local locations. Different cache layouts and missing metadata may prevent some names or images from being identified. Online features can still be attempted if Steam is not found.
 
@@ -49,6 +49,6 @@ Some Steam videos expose HLS or DASH segments without a complete direct file URL
 
 ## Third parties and licensing
 
-Thanks to [Valve Steam / Steamworks](https://partner.steamgames.com/doc/store/assets/libraryassets) for the associated service and documentation, and to [Microsoft Windows PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_windows_powershell_5.1?view=powershell-5.1) and .NET for the runtime. Steam, game names, and media belong to their respective rights holders. FFmpeg and game media are not bundled.
+Thanks to Valve for Steam and Steamworks documentation, and to Microsoft for Windows PowerShell and .NET Framework. The script runs without installing FFmpeg, Python, or other third-party runtime packages. [Steamworks artwork documentation](https://partner.steamgames.com/doc/store/assets/libraryassets) · [Windows PowerShell 5.1](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_windows_powershell_5.1?view=powershell-5.1)
 
-The project's own license has not yet been selected; this repository currently grants no open-source license. Third-party code provenance and licensing still require review before public release. Use of the project and retrieved material is subject to the relevant rights and terms.
+Copyright © 2026 luoyanlian. Project code is licensed under **GPL-3.0-only** (GNU GPL version 3 only). Game names, Steam trademarks, and retrieved media remain the property of their respective rights holders. [Full license](LICENSE)

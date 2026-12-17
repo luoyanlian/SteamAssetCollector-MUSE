@@ -1,4 +1,9 @@
 @echo off
+rem SteamAssetCollector-MUSE
+rem Copyright (C) 2026 luoyanlian
+rem SPDX-License-Identifier: GPL-3.0-only
+rem This program may be redistributed and modified under GNU GPL version 3 only.
+rem This program is provided without warranty. See LICENSE for the full terms.
 setlocal DisableDelayedExpansion
 set "STEAM_FINDER_SELF=%~f0"
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -Command "$s=[IO.File]::ReadAllText($env:STEAM_FINDER_SELF,[Text.Encoding]::UTF8);$m='# POWERSHELL'+'-START';$i=$s.IndexOf($m);if($i -lt 0){throw 'Script marker missing'};& ([scriptblock]::Create($s.Substring($i+$m.Length)))"
@@ -336,7 +341,7 @@ public sealed class SteamBrowserChunkStream : System.IO.Stream {
     }
     $script:WideConsole=(('SteamAssetsConsole' -as [type]) -and ('SteamAssetKv' -as [type]))
 } catch { $script:WideConsole=$false }
-try { [Console]::Title='Steam 游戏库视觉资源定位工具 v11.0' } catch {}
+try { [Console]::Title='SteamAssetCollector-MUSE v11.0' } catch {}
 $script:SteamRoot = $null
 
 function Write-Status([string]$Text) {
@@ -2185,7 +2190,9 @@ function Complete-SteamNames($Names,[uint32]$Id) {
 }
 
 Write-Status '================================================'
-Write-Status '  Steam 游戏库视觉资源定位工具 v11.0 | 中文版'
+Write-Status '  SteamAssetCollector-MUSE v11.0 | 中文版'
+Write-Status '  Copyright (C) 2026 luoyanlian | GPL-3.0-only'
+Write-Status '  本软件无担保。可按 GPL v3 条款再分发，全文见 LICENSE。'
 Write-Status '================================================'
 Write-Status '任务结束后可以继续查询或关闭脚本。'
 $script:SteamChecked=$false
